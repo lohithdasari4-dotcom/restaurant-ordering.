@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Ordering</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>THE FOOD HOUSE</h1>
+    <p>Fresh food. Great taste.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- HOME PAGE -->
+    <section id="homePage" class="page">
+      <h2>Welcome!</h2>
+      <p>Choose how you want to continue.</p>
+
+      <button id="customerButton">Customer</button>
+      <button id="ownerButton" class="secondary">Owner</button>
+    </section>
+
+    <!-- CUSTOMER DETAILS -->
+    <section id="customerPage" class="page hidden">
+      <h2>Customer Details</h2>
+
+      <label for="tableNumber">Table Number *</label>
+      <input id="tableNumber" type="text" placeholder="Enter table number">
+
+      <label for="customerName">Your Name (Optional)</label>
+      <input id="customerName" type="text" placeholder="Enter your name">
+
+      <button id="continueButton">Continue to Menu</button>
+      <button class="secondary backButton">Back</button>
+    </section>
+
+    <!-- MENU PAGE -->
+    <section id="menuPage" class="page hidden">
+      <h2>Our Menu</h2>
+      <p id="tableInfo"></p>
+
+      <div id="menuItems" class="menu-grid">
+        Loading menu...
+      </div>
+
+      <h2>Your Cart</h2>
+      <div id="cartItems">
+        Your cart is empty.
+      </div>
+
+      <h3>Total: ₹<span id="cartTotal">0</span></h3>
+
+      <button id="placeOrderButton">Place Order</button>
+      <button class="secondary backButton">Back</button>
+    </section>
+
+    <!-- OWNER LOGIN -->
+    <section id="ownerLoginPage" class="page hidden">
+      <h2>Owner Login</h2>
+
+      <label for="ownerEmail">Email</label>
+      <input id="ownerEmail" type="email" placeholder="Owner email">
+
+      <label for="ownerPassword">Password</label>
+      <input id="ownerPassword" type="password" placeholder="Owner password">
+
+      <button id="loginButton">Login</button>
+      <button class="secondary backButton">Back</button>
+    </section>
+
+    <!-- OWNER DASHBOARD -->
+    <section id="ownerDashboard" class="page hidden">
+      <h2>Owner Dashboard</h2>
+      <p>Customer Orders</p>
+
+      <button id="refreshOrdersButton" class="secondary">Refresh Orders</button>
+      <div id="ordersList">
+        Loading orders...
+      </div>
+
+      <button id="logoutButton" class="secondary">Logout</button>
+    </section>
+
+    <p id="message" role="status"></p>
+
+  </main>
+
+  <footer>
+    <p>Thank you for visiting!</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
